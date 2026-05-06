@@ -19,6 +19,7 @@ METRICS_DIR = PROJECT_ROOT / "outputs" / "metrics"
 FIGURES_DIR = PROJECT_ROOT / "outputs" / "figures"
 GITHUB_URL = "https://github.com/hanhan761/JiXieGuZhangZhenDuanDaZuoYe-XiangdongHu"
 OUTPUT_DOCX = REPORTS_DIR / "机械故障智能诊断报告.docx"
+BLACK = RGBColor(0, 0, 0)
 
 CODE_FILES = [
     PROJECT_ROOT / "app" / "streamlit_app.py",
@@ -68,7 +69,7 @@ def set_run_font(
     ascii_font: str = "Times New Roman",
     size: Pt | None = None,
     bold: bool | None = None,
-    color: RGBColor | None = None,
+    color: RGBColor | None = BLACK,
 ) -> None:
     run.font.name = ascii_font
     run._element.rPr.rFonts.set(qn("w:eastAsia"), east_asia)
@@ -80,11 +81,21 @@ def set_run_font(
         run.font.color.rgb = color
 
 
-def set_style_font(style, *, east_asia: str, ascii_font: str, size: Pt, bold: bool = False) -> None:
+def set_style_font(
+    style,
+    *,
+    east_asia: str,
+    ascii_font: str,
+    size: Pt,
+    bold: bool = False,
+    color: RGBColor | None = BLACK,
+) -> None:
     style.font.name = ascii_font
     style._element.rPr.rFonts.set(qn("w:eastAsia"), east_asia)
     style.font.size = size
     style.font.bold = bold
+    if color is not None:
+        style.font.color.rgb = color
 
 
 def init_document() -> Document:

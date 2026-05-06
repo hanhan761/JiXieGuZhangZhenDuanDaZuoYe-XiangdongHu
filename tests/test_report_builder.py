@@ -36,3 +36,11 @@ def test_code_file_inventory_includes_project_code():
     }
 
     assert expected <= set(builder.CODE_FILES)
+
+
+def test_report_heading_styles_are_black():
+    builder = load_report_builder()
+    document = builder.init_document()
+
+    for style_name in ["Title", "Heading 1", "Heading 2", "Heading 3"]:
+        assert document.styles[style_name].font.color.rgb == builder.BLACK
