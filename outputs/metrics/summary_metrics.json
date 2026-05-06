@@ -1,0 +1,69 @@
+{
+  "run_mode": "full",
+  "requested_max_files_per_bearing": 0,
+  "n_samples": 7534,
+  "n_bearings": 6,
+  "samples_per_bearing": {
+    "Bearing1_1": 2803,
+    "Bearing1_2": 871,
+    "Bearing2_1": 911,
+    "Bearing2_2": 797,
+    "Bearing3_1": 515,
+    "Bearing3_2": 1637
+  },
+  "total_files_per_bearing": {
+    "Bearing1_1": 2803,
+    "Bearing1_2": 871,
+    "Bearing2_1": 911,
+    "Bearing2_2": 797,
+    "Bearing3_1": 515,
+    "Bearing3_2": 1637
+  },
+  "n_features": 33,
+  "max_files_per_bearing": 0,
+  "primary_evaluation": {
+    "split": "condition_stage_stratified_sample_holdout",
+    "test_size": 0.3,
+    "train_samples": 5273,
+    "test_samples": 2261
+  },
+  "best_classifier": {
+    "model": "RandomForest",
+    "accuracy": 0.8894294559929234,
+    "macro_f1": 0.8898262500976749
+  },
+  "best_rul_model": {
+    "model": "RandomForestRegressor",
+    "target": "rul_percent",
+    "mae": 0.04170810401506466,
+    "rmse": 0.06931509144303748,
+    "r2": 0.9429849695955729
+  },
+  "best_cross_condition": {
+    "source_condition": 3,
+    "target_condition": 1,
+    "method": "CORAL",
+    "accuracy": 0.4853021230266739,
+    "macro_f1": 0.4775281641044188
+  },
+  "best_few_shot": {
+    "shots_per_class": 10.0,
+    "target_condition": 2.0,
+    "accuracy": 0.48381294964028776,
+    "macro_f1": 0.47299227965532153
+  },
+  "feature_file": "data/processed/features_learning.csv",
+  "figures": [
+    "accuracy_curve.png",
+    "confusion_matrix.png",
+    "cross_condition.png",
+    "degradation_trend.png",
+    "few_shot.png",
+    "model_comparison.png",
+    "rul_prediction.png",
+    "spectrum_early.png",
+    "spectrum_late.png",
+    "waveform_early.png",
+    "waveform_late.png"
+  ]
+}

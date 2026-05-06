@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+build/
+dist/
+*.egg-info/
+
+# Local agent planning notes
+/task_plan.md
+/findings.md
+/progress.md
+
+# Large/local datasets and trained binary artifacts
+data/raw/
+outputs/models/
+*.joblib
+*.pkl
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
